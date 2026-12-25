@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "chordtree",
+    "slug": "chordtry",
+    "version": "1.0.0",
+    "orientation": "default",
+    "scheme": "chordtry",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#040a14",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "chordtree listens to the room so it can name the chord you are playing."
+      },
+      "bundleIdentifier": "com.healthspin.chordtry"
+    },
+    "android": {
+      "permissions": [
+        "RECORD_AUDIO"
+      ],
+      "package": "com.healthspin.chordtry"
+    },
+    "web": {
+      "favicon": "./assets/icon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-audio",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#040a14"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
