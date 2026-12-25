@@ -16,7 +16,7 @@ under Expo Go on a phone and as a static web build on cloudflare.
 | **canonical source** | `~/Documents/DEVELOPMENT/02-mobile/expo/chordtry` | the only place to edit; metro serves it at `localhost:8094` |
 | deploy source (built) | `~/Documents/DEVELOPMENT/06-webhost/chordtree/site/` | regenerated from canonical by `build-site.sh` — never hand-edit |
 | wrangler project | `~/Documents/DEVELOPMENT/06-webhost/chordtree/{wrangler.jsonc,build-site.sh,README.md}` | worker `chordtree-mobile`, assets `./site`, custom domain `chordtree.moonpond.org` |
-| **live cloudflare page** | https://chordtree.moonpond.org | ⚠️ still the **Dec 21 build** — the latest work is committed but **not deployed** (waiting for an explicit "deploy") |
+| **live cloudflare page** | https://chordtree.moonpond.org | ✅ **caught up 2026-12-24** — worker `chordtree-mobile` version `de8b06a1`, serving the same build as `site/` (verified: new markers present, retired markers absent, full e2e green against prod) |
 | ~~fallback~~ | ~~chordtree.pages.dev~~ | **Pages project deleted 2026-12-23** (user-confirmed, irreversible). do not try to restore it; the worker domain is the only surface |
 | github | https://github.com/shortformstudio/chordtree | public, created 2026-12-25, single squashed history start |
 | screenshots | `06-webhost/chordtree/shots-2026-12-23/` | build comparisons (`01-dev-…LATEST`, `02-moonpond`, `04-pages-dev-OLDEST`) + every e2e shot |
@@ -129,6 +129,9 @@ bottom bar (96 bpm tap · metronome · ▶‖ … books · tree · floppy).
   manifest's `launchAsset.url`.
 - **e2e strict locators**: there are now *two* `solo-original-button`s when the portrait window is
   open — scope with `[data-testid="chordtree-window"] …` or `.first()`.
+- **the deployed page renders inside a phone-stage shell on desktop** (392×846 centred), so gates
+  must measure against `#root`, not `window` — and a phone-sized stage yields ~43 px rows where a
+  full-height desktop yields ~51 px. `verify-controls` already does both.
 - **group resize deltas can differ by 1 px** (edge rounding on a wider canvas) — the assertion
   allows ≤1 px, do not tighten it back to equality.
 - **wordmark cannot get thinner**: Avenir Next Ultra Light / weight 100 is the lightest cut in
@@ -137,8 +140,10 @@ bottom bar (96 bpm tap · metronome · ▶‖ … books · tree · floppy).
 
 ## 7. open items
 
-1. **deploy** — `site/` is rebuilt and verified; the live page still serves the Dec 21 build.
-   `cd 06-webhost/chordtree && bash build-site.sh && npx wrangler deploy` after the human says go.
+1. ~~deploy~~ **done 2026-12-24**: `cd 06-webhost/chordtree && bash build-site.sh && npx wrangler deploy`
+   → worker `chordtree-mobile` v `de8b06a1` on chordtree.moonpond.org. re-run that pair for every
+   future change; confirm with the e2e against prod:
+   `CHORDTRY_URL=https://chordtree.moonpond.org CTRL_SHOTS=/tmp/chordtree-live-shots node e2e/verify-controls.mjs`.
 2. **grass** (`02-mobile/expo/grass`) — separate track, mid-edit, *not* shipped: source
    `meadow/source.html` has dark-mode fade, `#hud-title`, top-centre logo slot, drop-tray CSS,
    corridor anchoring and the proximity-pill removal; still owed: dock restructure + hand tray,
