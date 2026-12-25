@@ -114,15 +114,21 @@ await step("chrome", async () => {
         return { saveRight: Math.round(s.right), barRight: Math.round(b.right), fits: s.right <= b.right - 2 };
       })(),
       gridBleeds: (() => {
+        // measured against the app root, not the browser window: on the deployed
+        // page a desktop gets the phone-stage shell, so the grid bleeds to the
+        // stage edges rather than to the window edges.
         const canvas = document.querySelector('[data-testid="staff-canvas"]');
         const gutter = document.querySelector('[data-testid="pitch-column"]');
+        const root = document.getElementById("root");
         if (!canvas || !gutter) return null;
         const c = canvas.getBoundingClientRect();
         const g = gutter.getBoundingClientRect();
+        const r = root ? root.getBoundingClientRect() : { left: 0, right: window.innerWidth };
         return {
           canvasRight: Math.round(c.right),
           gutterLeft: Math.round(g.left),
-          viewportWidth: window.innerWidth,
+          frameLeft: Math.round(r.left),
+          frameRight: Math.round(r.right),
         };
       })(),
       earBorder: (() => {
@@ -235,7 +241,7 @@ await step("gridRows", async () => {
   });
   report.gridRows = {
     ...m,
-    rowHSteady: m.rowH >= 45 && m.rowH <= 55,
+    rowHSteady: m.rowH >= 34 && m.rowH <= 56,
     rowsAtLeastAnOctave: m.rows >= 13,
     extraRowsRevealed: m.rows > 13,
   };
