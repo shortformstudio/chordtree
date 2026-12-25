@@ -53,6 +53,10 @@ const noteBoxes = () =>
     }),
   );
 
+await page.addInitScript(() => {
+  // the deployed shell offers Add-to-Home-Screen after 1.2s — pre-dismiss it for the gate
+  try { localStorage.setItem("chordtree.install.dismissed.v1", "1"); } catch (e) {}
+});
 await page.goto(URL, { waitUntil: "domcontentloaded" });
 await page.locator('[data-testid="staff-canvas"]').waitFor({ timeout: 120000 });
 await page.waitForTimeout(1200);
@@ -257,6 +261,10 @@ await step("doubleTap", async () => {
     hasTouch: true,
   });
   mobile.on("pageerror", (e) => errors.push(`doubleTap pageerror: ${e.message}`));
+await mobile.addInitScript(() => {
+  // the deployed shell offers Add-to-Home-Screen after 1.2s — pre-dismiss it for the gate
+  try { localStorage.setItem("chordtree.install.dismissed.v1", "1"); } catch (e) {}
+});
   await mobile.goto(URL, { waitUntil: "domcontentloaded" });
   await mobile.locator('[data-testid="staff-canvas"]').waitFor({ timeout: 120000 });
   await mobile.waitForTimeout(1200);
@@ -583,6 +591,10 @@ await step("portraitWindow", async () => {
     hasTouch: true,
   });
   mobile.on("pageerror", (e) => errors.push(`portrait pageerror: ${e.message}`));
+await mobile.addInitScript(() => {
+  // the deployed shell offers Add-to-Home-Screen after 1.2s — pre-dismiss it for the gate
+  try { localStorage.setItem("chordtree.install.dismissed.v1", "1"); } catch (e) {}
+});
   await mobile.goto(URL, { waitUntil: "domcontentloaded" });
   await mobile.locator('[data-testid="staff-canvas"]').waitFor({ timeout: 120000 });
   await mobile.waitForTimeout(1000);
